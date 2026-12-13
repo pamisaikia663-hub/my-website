@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy Birthday Zarna ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#f45d91;--deep:#9f315f;--wine:#762647;--cream:#fff9fb}
+body{
+  font-family:Georgia,"Noto Serif Devanagari",serif;
+  background:radial-gradient(circle at top,#fff8fb 0,#ffe3ed 42%,#ffc5d8 100%);
+  color:var(--wine);min-height:100vh;overflow-x:hidden;text-align:center
+}
+.page{display:none;min-height:100vh;padding:38px 16px;justify-content:center;align-items:center;position:relative}
+.page.active{display:flex;animation:pageIn .65s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.content{position:relative;z-index:2;width:min(100%,720px);padding:clamp(22px,5vw,42px);border:1px solid #ffffffb8;border-radius:30px;background:#ffffff9c;box-shadow:0 18px 55px #a83c6530;backdrop-filter:blur(8px)}
+h1{font-size:clamp(29px,6vw,48px);line-height:1.25;margin-bottom:17px;color:var(--deep)}
+h2{color:var(--deep);line-height:1.4}
+p{font-size:clamp(16px,2.5vw,19px);line-height:1.85;margin:9px 0}
+.subtitle{color:#98536c}
+button{border:0;padding:14px 25px;border-radius:30px;background:linear-gradient(135deg,#f45d91,#c93470);color:white;font-size:16px;font-weight:bold;cursor:pointer;margin:12px 7px;box-shadow:0 8px 20px #d64c8050;transition:.25s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 24px #d64c8060}
+button:active{transform:scale(.97)}
+.decor{font-size:clamp(45px,9vw,76px);margin:20px 0;filter:drop-shadow(0 7px 8px #d95d8b35)}
+.balloon{position:fixed;bottom:-120px;width:38px;height:50px;border-radius:50%;animation:float 11s linear infinite;z-index:1;opacity:.65;pointer-events:none}
+.balloon:after{content:"";position:absolute;width:1px;height:45px;background:#aa667d;left:50%;top:49px}
+@keyframes float{to{transform:translateY(-125vh) rotate(14deg)}}
+.cake{font-size:92px;margin:20px}
+.flame{font-size:34px;animation:flicker .45s infinite alternate}
+@keyframes flicker{to{transform:scale(1.18)}}
+.heart{font-size:clamp(105px,20vw,145px);cursor:pointer;display:inline-block;animation:heartbeat 1s infinite;filter:drop-shadow(0 8px 12px #d42c6680)}
+@keyframes heartbeat{50%{transform:scale(1.12)}}
+.envelopes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:24px 0}
+.envelope{width:82px;height:76px;border-radius:18px;background:linear-gradient(145deg,#fff,#ffe3ed);display:grid;place-items:center;font-size:39px;cursor:pointer;box-shadow:0 7px 18px #b34b6d30;transition:.25s;border:1px solid #ffd0df}
+.envelope:hover{transform:translateY(-7px) rotate(-3deg)}
+.envelope.opened{opacity:.55;transform:scale(.92)}
+.letter{background:var(--cream);padding:clamp(20px,4vw,32px);border-radius:22px;box-shadow:0 8px 28px #b94c7125;margin:20px auto;text-align:left;line-height:2;font-size:17px;color:#78334d;border:1px solid #ffe0e9}
+.letter p{font-size:16px;line-height:2}
+.letter h2{text-align:center;margin-bottom:16px}
+.small{font-size:13px;color:#98536c}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+#letterContent{display:none;white-space:normal}
+.footer{font-size:13px;color:#a45a76;margin-top:22px}
+.sparkle{color:#e34b83}
+@media(max-width:480px){.content{border-radius:23px;padding:22px 16px}.envelope{width:66px;height:65px;font-size:32px}.letter{padding:20px 16px}.letter p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<section class="page active" id="page1">
+ <div class="content">
+  <p class="sparkle">✦ एक छोटी-सी प्यारी सरप्राइज़ ✦</p>
+  <h1>🎀 Happy Birthday, Zarna! 🎀</h1>
+  <p>आज का दिन तुम्हारे नाम…</p>
+  <p class="subtitle">कुछ प्यारी यादें, कुछ दिल की बातें और ढेर सारी शुभकामनाएँ। ❤️</p>
+  <div class="decor">🎈 💗 🎂</div>
+  <button onclick="nextPage(2)">अपना सरप्राइज़ खोलो ✨</button>
+  <div class="footer">Made with lots of care 💕</div>
+ </div>
+</section>
+
+<section class="page" id="page2">
+ <div class="content">
+  <h1>एक प्यारी-सी Wish माँगो! 🕯️</h1>
+  <p>आँखें बंद करो, अपने दिल की सबसे प्यारी इच्छा माँगो…</p>
+  <div class="cake"><div class="flame" id="flame">🕯️</div>🎂</div>
+  <p id="candleText">अब मोमबत्ती बुझाओ! 💨</p>
+  <button onclick="startMic()">🎤 माइक से बुझाओ</button>
+  <button onclick="blowCandle()">यहाँ Tap करो</button>
+  <p class="small">माइक वाला विकल्प इस्तेमाल करने पर ब्राउज़र की अनुमति माँगी जा सकती है।</p>
+ </div>
+</section>
+
+<section class="page" id="page3">
+ <div class="content">
+  <h1>तुम्हारे लिए एक दिल ❤️</h1>
+  <p>कुछ बातें शब्दों से नहीं, एहसासों से कही जाती हैं…</p>
+  <p>इस दिल को छुओ और अगला सरप्राइज़ देखो।</p>
+  <div class="heart" id="heart" onclick="popHeart()">💗</div>
+  <p>एक छोटा-सा tap… ढेर सारी खुशियाँ! 💕</p>
+ </div>
+</section>
+
+<section class="page" id="page4">
+ <div class="content">
+  <h1>💌 पाँच छोटे ख़त</h1>
+  <p>हर लिफ़ाफ़े में तुम्हारे लिए एक अलग प्यारी-सी बात है।</p>
+  <div class="envelopes" id="envelopes">
+   <div class="envelope" onclick="openLetter(0,this)">💌</div>
+   <div class="envelope" onclick="openLetter(1,this)">💌</div>
+   <div class="envelope" onclick="openLetter(2,this)">💌</div>
+   <div class="envelope" onclick="openLetter(3,this)">💌</div>
+   <div class="envelope" onclick="openLetter(4,this)">💌</div>
+  </div>
+  <div class="letter" id="letterContent"></div>
+  <p id="letterCount">0 / 5 ख़त खुले हैं ❤️</p>
+  <button id="finalButton" style="display:none" onclick="nextPage(5)">आख़िरी ख़त खोलो 💝</button>
+ </div>
+</section>
+
+<section class="page" id="page5">
+ <div class="content">
+  <p class="sparkle">✦ A little note, just for you ✦</p>
+  <h1>My Dear Zarna ❤️</h1>
+  <div class="letter">
+   <h2>Wishing You the Happiest Birthday! 💗</h2>
+   <p>Dear Zarna,</p>
+   <p>
+    I may not know how to express everything perfectly, but on your birthday,
+    I wanted to write a few things from my heart. We are both in Class 10,
+    and a long journey of studies, exams, and dreams lies ahead of us.
+    Still, in this little journey of life, some people become truly special
+    simply because of the happiness and warmth they bring.
+   </p>
+   <p>
+    Your smile can make my day better. Our little conversations, silly jokes,
+    and the memories we make mean a lot to me. I don't know where the future
+    will take us, but I truly hope you always stay happy and keep moving
+    towards your dreams with confidence.
+   </p>
+   <p>
+    Whenever studies feel difficult, don't lose hope. Good marks are important,
+    but your hard work, confidence, and happiness matter even more.
+    I hope you always feel proud of every little achievement you make.
+   </p>
+   <p>
+    My only wish is that the smile on your face never fades, every morning
+    brings you new hope, and your life is filled with countless reasons to be happy.
+    Enjoy your special day to the fullest, because today, all the happiness
+    is meant for you.
+   </p>
+   <p style="text-align:center;margin-top:22px">
+    Keep smiling, always…<br>
+    With lots of wishes and affection,<br>
+    <strong>Yours, Bhargav ❤️</strong>
+   </p>
+  </div>
+  <h2>You Will Always Be Special 💞</h2>
+  <p>Happy Birthday once again, Zarna! 🎂</p>
+  <button onclick="confetti()">एक बार फिर Celebration! 🎉</button>
+ </div>
+</section>
+
+<script>
+const colors=["#ff477e","#ff8fab","#c77dff","#ffb703","#fb6f92"];
+function createBalloon(){
+ const b=document.createElement("div");b.className="balloon";
+ b.style.left=Math.random()*100+"%";
+ b.style.background=colors[Math.floor(Math.random()*colors.length)];
+ b.style.animationDuration=(8+Math.random()*7)+"s";
+ b.style.transform=`scale(${.7+Math.random()*.7})`;
+ document.body.appendChild(b);setTimeout(()=>b.remove(),16000);
+}
+setInterval(createBalloon,850);for(let i=0;i<8;i++)createBalloon();
+
+function nextPage(n){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("page"+n).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+let blown=false,micStream=null;
+function blowCandle(){
+ if(blown)return;blown=true;
+ document.getElementById("flame").style.display="none";
+ document.getElementById("candleText").textContent="तुम्हारी हर wish पूरी हो! ❤️";
+ if(micStream)micStream.getTracks().forEach(t=>t.stop());
+ setTimeout(()=>nextPage(3),1800);
+}
+async function startMic(){
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  const source=audioContext.createMediaStreamSource(micStream);
+  const analyser=audioContext.createAnalyser();analyser.fftSize=512;source.connect(analyser);
+  const data=new Uint8Array(analyser.frequencyBinCount);
+  document.getElementById("candleText").textContent="अब धीरे से माइक की तरफ़ फूँक मारो… 💨";
+  function detect(){
+   if(blown)return;
+   analyser.getByteTimeDomainData(data);let sum=0;
+   for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
+   if(Math.sqrt(sum/data.length)>.16)blowCandle();
+   else requestAnimationFrame(detect);
+  }
+  detect();
+ }catch(e){
+  document.getElementById("candleText").textContent="माइक उपलब्ध नहीं है—नीचे वाले बटन पर tap करो।";
+ }
+}
+function popHeart(){
+ const h=document.getElementById("heart");h.style.transition=".5s";
+ h.style.transform="scale(1.8)";h.style.opacity="0";confetti();
+ setTimeout(()=>nextPage(4),650);
+}
+const letters=[
+`Zarna ❤️
+
+तुम्हारी मुस्कान में एक अलग-सी खुशी है।
+कभी-कभी एक छोटी-सी बात भी पूरे दिन को अच्छा बना देती है,
+और तुम्हारी बातें ऐसी ही प्यारी याद बन जाती हैं।
+
+आज खूब मुस्कुराना और अपने दिन को यादगार बनाना।
+जन्मदिन मुबारक! 💗`,
+`एक छोटी-सी बात…
+
+ज़िंदगी में आगे बढ़ते रहना, अपने सपनों पर भरोसा रखना
+और कभी खुद को कम मत समझना।
+Class 10 के बाद बहुत नए रास्ते खुलेंगे।
+उम्मीद है तुम्हारा हर रास्ता खुशियों से भरा हो। 🌷`,
+`मेरी प्यारी Zarna,
+
+हमारी छोटी-छोटी बातें और हँसी-मज़ाक
+कभी-कभी बहुत प्यारी यादें बन जाते हैं।
+इन यादों की अपनी ही जगह है।
+
+तुम जैसी हो, वैसी ही प्यारी और खुशमिज़ाज रहना। ❤️`,
+`तुम्हारे लिए एक दुआ…
+
+तुम्हारी मेहनत रंग लाए,
+तुम्हारे सारे अच्छे सपने पूरे हों,
+परीक्षाओं में तुम्हें अपनी मेहनत का अच्छा फल मिले
+और हर नए दिन के साथ तुम्हारा आत्मविश्वास बढ़े। ✨`,
+`आख़िरी ख़त 💌
+
+आज के दिन बस इतना कहना है—
+तुम्हारी खुशी बहुत मायने रखती है।
+हमेशा हँसती रहो, सीखती रहो और आगे बढ़ती रहो।
+
+तुम्हारा आने वाला हर साल
+आज से भी ज़्यादा खूबसूरत हो।
+Happy Birthday, Zarna! 🎂❤️`
+];
+let opened=new Set();
+function openLetter(i,el){
+ if(opened.has(i))return;opened.add(i);el.classList.add("opened");el.textContent="💖";
+ const box=document.getElementById("letterContent");box.style.display="block";
+ box.innerHTML="<h2>ख़त नंबर "+(i+1)+" 💌</h2><p>"+letters[i].replace(/\n/g,"<br>")+"</p>";
+ document.getElementById("letterCount").textContent=opened.size+" / 5 ख़त खुले हैं ❤️";
+ if(opened.size===5)document.getElementById("finalButton").style.display="inline-block";
+}
+function confetti(){
+ const canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
+ canvas.width=innerWidth;canvas.height=innerHeight;let pieces=[];
+ for(let i=0;i<120;i++)pieces.push({x:Math.random()*canvas.width,y:-Math.random()*canvas.height,size:Math.random()*7+3,speed:Math.random()*4+2,color:colors[Math.floor(Math.random()*colors.length)]});
+ let frames=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{p.y+=p.speed;p.x+=Math.sin(p.y/20);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size);});
+  if(++frames<180)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+</script>
+</body>
+</html>
